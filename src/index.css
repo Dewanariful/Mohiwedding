@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@theme {
+  --color-gamusa: #b3202a;
+  --color-deep: #7d1620;
+  --color-muga: #c9a24b;
+  --color-pat: #f8f3e8;
+  --color-tea: #1f3d2b;
+  --color-ink: #2a1a16;
+  --font-script: "Pinyon Script", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-asm: "Noto Serif Bengali", serif;
+}
+:root {
+  /* woven gamusa band: red ground, off-white pinstripes, diamond (phul) motifs, gold centres */
+  --g-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23b3202a'/%3E%3Crect y='3' width='36' height='1.5' fill='%23f8f3e8'/%3E%3Crect y='31.5' width='36' height='1.5' fill='%23f8f3e8'/%3E%3Cpath d='M18 8L28 18L18 28L8 18Z' fill='none' stroke='%23f8f3e8' stroke-width='1.5'/%3E%3Cpath d='M18 12.5L23.5 18L18 23.5L12.5 18Z' fill='%23c9a24b'/%3E%3Ccircle cx='0' cy='18' r='2' fill='%23f8f3e8'/%3E%3Ccircle cx='36' cy='18' r='2' fill='%23f8f3e8'/%3E%3C/svg%3E");
+  --g-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23f8f3e8'/%3E%3Crect y='3' width='36' height='3' fill='%23b3202a'/%3E%3Crect y='30' width='36' height='3' fill='%23b3202a'/%3E%3Cpath d='M18 9L27 18L18 27L9 18Z' fill='%23b3202a'/%3E%3Cpath d='M18 13L23 18L18 23L13 18Z' fill='%23c9a24b'/%3E%3C/svg%3E");
+}
+html { scroll-behavior: smooth; background: var(--color-pat); font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--color-muga); outline-offset: 3px; }
+.gamusa { height: 28px; background: var(--g-red) repeat-x center / auto 28px; }
+.gamusa-sm { height: 14px; background: var(--g-red) repeat-x center / auto 14px; }
+.gamusa-w { height: 28px; background: var(--g-white) repeat-x center / auto 28px; }
+.gamusa-v { background: var(--g-red) repeat-y center / 14px auto; width: 14px; }
+/* tassels at the cloth's end */
+.fringe { height: 30px; background: repeating-linear-gradient(90deg, #f8f3e8 0 2px, transparent 2px 5px);
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
