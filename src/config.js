@@ -5,9 +5,8 @@ export const wedding = {
   date: '2027-01-22T18:00:00', // main wedding time (local) – used by countdown
   dateLabel: '22 January 2027',
   city: 'Guwahati, Assam',
-  whatsappNumber: '917086195144', // country code + number, no + or spaces
   // Soft music is generated in the browser. To use your own song, put it in /public and set e.g. '/music.mp3'
-  musicUrl: '',
+  musicUrl: '/music.mp3',
   // Photos: put images in /public/photos and list paths, e.g. '/photos/hero.jpg'. Empty = Assamese motif placeholder.
   photos: { hero: '', story: ['', '', ''], venues: ['', ''] },
   story: 'Two families, one beautiful journey. With the blessings of our elders and the love of all of you, we begin our forever. Join us for days of rituals, songs, laughter and the people who shaped our story.',
