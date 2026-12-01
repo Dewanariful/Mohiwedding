@@ -9,13 +9,25 @@ const initials = `${w.groom[0]} & ${w.bride[0]}`
 const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.9, ease: 'easeOut' } }
 const btn = 'inline-flex items-center justify-center rounded-full px-7 py-3 text-sm tracking-wide transition-colors'
 
+const galleryPhotos = [
+  { src: '/photos/wedding01 (1).jpeg', alt: `${w.groom} portrait`, caption: w.groom, tall: true },
+  { src: '/photos/wedding01 (2).jpeg', alt: `${w.groom} and ${w.bride} together`, caption: 'Together' },
+  { src: '/photos/wedding01 (3).jpeg', alt: `${w.bride} portrait`, caption: w.bride },
+  { src: '/photos/wedding01 (4).jpeg', alt: 'Candid moment 4', caption: 'Golden hour' },
+  { src: '/photos/wedding01 (5).jpeg', alt: 'Candid moment 5', caption: 'Laughter & warmth', tall: true },
+  { src: '/photos/wedding01 (6).jpeg', alt: 'Candid moment 6', caption: 'Side by side' },
+  { src: '/photos/wedding01 (7).jpeg', alt: 'Candid moment 7', caption: 'Sweet memories' },
+  { src: '/photos/wedding01 (8).jpeg', alt: 'Candid moment 8', caption: 'Every little smile' },
+  { src: '/photos/wedding01 (9).jpeg', alt: 'Candid moment 9', caption: 'Counting down', tall: true },
+  { src: '/photos/wedding01 (10).jpeg', alt: 'Candid moment 10', caption: 'Forever begins' },
+]
 /* ---------- small pieces ---------- */
 const Gamusa = ({ className = '', white }) => <div className={`${white ? 'gamusa-w' : 'gamusa'} ${className}`} aria-hidden />
 
 function Photo({ src, alt, className = '' }) {
   return src
     ? <img src={src} alt={alt} loading="lazy" className={`object-cover ${className}`} />
-    : <div className={`grid place-items-center bg-gradient-to-b from-muga/25 to-gamusa/25 ${className}`}><Japi className="w-16 opacity-70" /></div>
+    : <div className={`grid place-items-center bg-linear-to-b from-muga/25 to-gamusa/25 ${className}`}><Japi className="w-16 opacity-70" /></div>
 }
 
 function Heading({ small, children, light }) {
@@ -56,24 +68,24 @@ function Envelope({ onOpen }) {
       <Gamusa className="absolute inset-x-0 top-0" white />
       <Gamusa className="absolute inset-x-0 bottom-0" white />
       <div className="text-center">
-        <motion.button onClick={tap} aria-label="Open invitation" className="relative block h-[240px] w-[min(86vw,350px)] cursor-pointer drop-shadow-2xl" style={{ perspective: 1000 }}
+        <motion.button onClick={tap} aria-label="Open invitation" className="relative block h-60 w-[min(86vw,350px)] cursor-pointer drop-shadow-2xl" style={{ perspective: 1000 }}
           animate={opening ? { y: 40, transition: { delay: 0.9, duration: 0.7 } } : { y: [0, -6, 0] }}
           transition={{ repeat: opening ? 0 : Infinity, duration: 3.2, ease: 'easeInOut' }}>
           <div className="absolute inset-0 rounded-md bg-[#e3d9c2]" />
-          <motion.div className="absolute inset-x-4 top-3 h-[210px] overflow-hidden rounded-sm bg-[#fffdf7] text-center"
+          <motion.div className="absolute inset-x-4 top-3 h-52.5 overflow-hidden rounded-sm bg-[#fffdf7] text-center"
             animate={opening ? { y: -100 } : { y: 0 }} transition={{ delay: 0.6, duration: 0.8, ease: 'easeOut' }}>
-            <Gamusa className="!h-[16px] !bg-[length:auto_16px]" />
+            <Gamusa className="h-4! bg-size-[auto_16px]!" />
             <p className="mt-4 font-asm text-xl text-gamusa">শুভ বিবাহ</p>
             <p className="mt-1 font-script text-3xl text-ink">{w.groom} & {w.bride}</p>
             <TamulPan className="mx-auto mt-2 w-12" />
           </motion.div>
           <div className="absolute inset-0 overflow-hidden rounded-md bg-[#f2ead7]" style={{ clipPath: 'polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%)' }}>
-            <div className="gamusa-sm absolute inset-x-0 bottom-0 !h-[22px] !bg-[length:auto_22px]" />
+            <div className="gamusa-sm absolute inset-x-0 bottom-0 h-5.5! bg-size-[auto_22px]!" />
           </div>
-          <motion.div className="absolute inset-x-0 top-0 h-[135px] origin-top bg-[#faf5e8]"
+          <motion.div className="absolute inset-x-0 top-0 h-33.75 origin-top bg-[#faf5e8]"
             style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)', backfaceVisibility: 'hidden', zIndex: opening ? 0 : 3 }}
             animate={{ rotateX: opening ? 180 : 0 }} transition={{ duration: 0.7, ease: 'easeInOut' }} />
-          <motion.div className="absolute left-1/2 top-[102px] z-10 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-gamusa shadow-lg ring-2 ring-muga"
+          <motion.div className="absolute left-1/2 top-25.5 z-10 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-gamusa shadow-lg ring-2 ring-muga"
             animate={opening ? { opacity: 0, scale: 0.6 } : { opacity: 1 }} transition={{ duration: 0.3 }}>
             <Japi className="w-9" />
           </motion.div>
@@ -115,12 +127,12 @@ function Nav({ playing, toggle }) {
         <div className="flex items-center gap-3">
           <button onClick={toggle} aria-label={playing ? 'Turn music off' : 'Turn music on'} aria-pressed={playing}
             className="flex h-10 items-center gap-2 rounded-full border border-muga/60 px-4 text-sm text-ink">
-            <span className="flex h-3 items-end gap-[2px]" aria-hidden>
-              {[0, 1, 2].map(i => <motion.i key={i} className="block w-[3px] rounded bg-gamusa" animate={{ height: playing ? ['30%', '100%', '40%'] : '30%' }} transition={{ repeat: Infinity, duration: 0.9, delay: i * 0.2 }} />)}
+            <span className="flex h-3 items-end gap-0.5" aria-hidden>
+              {[0, 1, 2].map(i => <motion.i key={i} className="block w-0.75 rounded bg-gamusa" animate={{ height: playing ? ['30%', '100%', '40%'] : '30%' }} transition={{ repeat: Infinity, duration: 0.9, delay: i * 0.2 }} />)}
             </span>
             Music {playing ? 'on' : 'off'}
           </button>
-          <a href="#rsvp" className={`${btn} bg-gamusa py-2 text-pat hover:bg-deep`}>RSVP</a>
+          
         </div>
       </div>
       <div className="gamusa-sm" aria-hidden />
@@ -175,7 +187,7 @@ function Story() {
       <motion.p {...fade} className="font-serif text-xl leading-relaxed text-ink/80">Together with our families, we invite you to celebrate the wedding of {w.groom} & {w.bride}.</motion.p>
       <motion.p {...fade} className="mt-5 font-serif text-lg leading-relaxed text-ink/70">{w.story}</motion.p>
       <img src="/photos/zapi.png" alt="Japi" className="w-14 -rotate-6 mx-auto" />
-      {w.photos.hero && <motion.div {...fade} className="mx-auto mt-8 w-[min(74vw,280px)] rounded-t-full border border-muga p-2"><Photo src={w.photos.hero} alt="The couple" className="aspect-[3/4] w-full rounded-t-full" /></motion.div>}
+      {w.photos.hero && <motion.div {...fade} className="mx-auto mt-8 w-[min(74vw,280px)] rounded-t-full border border-muga p-2"><Photo src={w.photos.hero} alt="The couple" className="aspect-3/4 w-full rounded-t-full" /></motion.div>}
       <div className="mt-10 grid grid-cols-3 items-start gap-3">
   {[
     "/photos/Ruhul.jpeg",
@@ -194,7 +206,7 @@ function Story() {
       <Photo
         src={photo}
         alt={`Our moment ${i + 1}`}
-        className="aspect-[3/4] w-full rounded-2xl border border-muga/50"
+        className="aspect-3/4 w-full rounded-2xl border border-muga/50"
       />
     </motion.div>
   ))}
@@ -208,19 +220,46 @@ function Venues() {
     <section className="relative mx-auto max-w-3xl px-8 py-16">
       <Heading small="The wedding">Where we celebrate</Heading>
       <div className="grid gap-8 sm:grid-cols-2">
-        {w.venues.map((v, i) => (
-          <motion.article key={v.title} {...fade} className="overflow-hidden rounded-3xl border border-muga/60 bg-white/70 text-center">
-            <Photo src={w.photos.venues[i]} alt={v.name} className="aspect-[4/3] w-full" />
-            <div className="p-6">
-              <p className="font-serif text-lg italic text-gamusa">{v.title}</p>
-              <h3 className="mt-1 font-serif text-2xl">{v.name}</h3>
-              <p className="text-sm text-ink/60">{v.city} · {v.time}</p>
-              <p className="mt-3 font-serif text-ink/70">{v.note}</p>
-              <a href={v.maps} target="_blank" rel="noreferrer" className={`${btn} mt-5 border border-ink hover:bg-ink hover:text-pat`}>Open in Google Maps</a>
-            </div>
-          </motion.article>
-        ))}
+  {w.venues.map((v, i) => (
+    <motion.article
+      key={v.title}
+      {...fade}
+      className="overflow-hidden rounded-3xl border border-muga/60 bg-white/70 text-center"
+    >
+      <Photo
+        src={[
+          "/photos/wedb.png",
+          "/photos/wedc.png",
+        ][i]}
+        alt={v.name}
+        className="aspect-4/3 w-full"
+      />
+
+      <div className="p-6">
+        <p className="font-serif text-lg italic text-gamusa">
+          {v.title}
+        </p>
+
+        <h3 className="mt-1 font-serif text-2xl">{v.name}</h3>
+
+        <p className="text-sm text-ink/60">
+          {v.city} · {v.time}
+        </p>
+
+        <p className="mt-3 font-serif text-ink/70">{v.note}</p>
+
+        <a
+            href="https://www.google.com/maps?q=26.2779875,91.3004844"
+            target="_blank"
+            rel="noreferrer"
+            className={`${btn} mt-5 border border-ink hover:bg-ink hover:text-pat`}
+          >
+            Open in Google Maps
+          </a>
       </div>
+    </motion.article>
+  ))}
+</div>
     </section>
   )
 }
@@ -236,7 +275,7 @@ function Schedule() {
         <div className="border-l border-muga/60 pl-8">
           {w.events.map(e => (
             <motion.div key={e.name} {...fade} className="relative pb-10 last:pb-0">
-              <span className="absolute -left-[37px] top-2 h-2.5 w-2.5 rotate-45 bg-muga" />
+              <span className="absolute -left-9.25 top-2 h-2.5 w-2.5 rotate-45 bg-muga" />
               <p className="text-sm text-muga">{fmtD(e.start)}, {fmtT(e.start)}</p>
               <h3 className="font-serif text-2xl">{e.name}</h3>
               <p className="font-serif italic text-pat/75">{e.note}</p>
@@ -253,28 +292,81 @@ function Schedule() {
   )
 }
 
-function Rsvp() {
-  const [f, setF] = useState({ name: '', phone: '', guests: '1', attending: 'yes', msg: '' })
-  const set = k => e => setF({ ...f, [k]: e.target.value })
-  const submit = e => {
-    e.preventDefault()
-    const text = `Hello! This is ${f.name}. ${f.attending === 'yes' ? `I will join ${w.groom} & ${w.bride}'s wedding with ${f.guests} guest(s).` : 'Sadly I cannot make it, but I send my love.'}${f.phone ? ` Phone: ${f.phone}.` : ''}${f.msg ? ` ${f.msg}` : ''}`
-    window.open(`https://wa.me/${w.whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank')
-  }
-  const field = 'mt-1 w-full rounded-xl border border-muga/60 bg-white/70 px-4 py-3 outline-none focus:border-gamusa'
+function Gallery() {
+  const [selected, setSelected] = useState(null)
+
+  useEffect(() => {
+    if (!selected) return
+    const onKey = e => { if (e.key === 'Escape') setSelected(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selected])
+
   return (
-    <section id="rsvp" className="relative mx-auto max-w-xl scroll-mt-16 px-8 py-20">
-      <Heading small="Confirm attendance">Will you join us?</Heading>
-      <motion.form {...fade} onSubmit={submit} className="space-y-5 text-left text-sm">
-        <label className="block">Full name *<input required value={f.name} onChange={set('name')} className={field} /></label>
-        <label className="block">Phone<input type="tel" value={f.phone} onChange={set('phone')} className={field} /></label>
-        <div className="grid grid-cols-2 gap-4">
-          <label className="block">Attending?<select value={f.attending} onChange={set('attending')} className={field}><option value="yes">Yes, with joy</option><option value="no">Can’t make it</option></select></label>
-          <label className="block">Guests<select value={f.guests} onChange={set('guests')} className={field}>{[1, 2, 3, 4, 5, 6].map(n => <option key={n}>{n}</option>)}</select></label>
-        </div>
-        <label className="block">Message<textarea rows="3" value={f.msg} onChange={set('msg')} className={field} /></label>
-        <button className={`${btn} w-full bg-gamusa py-4 text-pat hover:bg-deep`}>Send RSVP on WhatsApp</button>
-      </motion.form>
+    <section className="relative mx-auto max-w-5xl px-8 py-20">
+      <Heading small="Captured moments">Our gallery</Heading>
+      <motion.p {...fade} className="mx-auto -mt-5 mb-12 max-w-md text-center font-serif text-lg italic text-ink/70">
+        Every shared smile is a blessing; here is to a lifetime of growing, dreaming, and walking hand in hand.
+      </motion.p>
+
+      <div className="columns-2 gap-4 sm:columns-3 lg:columns-5">
+        {galleryPhotos.map((item, i) => (
+          <motion.button
+            key={item.src}
+            type="button"
+            onClick={() => setSelected(item)}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.7, delay: (i % 5) * 0.08, ease: 'easeOut' }}
+            className="group relative mb-4 block w-full cursor-pointer overflow-hidden rounded-2xl border border-muga/60 bg-white/75 p-1.5 shadow-sm transition-shadow hover:shadow-xl"
+          >
+            <div className="relative overflow-hidden rounded-xl">
+              <Photo
+                src={item.src}
+                alt={item.alt}
+                className={`w-full transition-transform duration-700 group-hover:scale-105 ${item.tall ? 'aspect-3/4' : 'aspect-square'}`}
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-linear-to-t from-ink/80 via-ink/35 to-transparent p-3 text-left opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <p className="font-serif text-sm italic text-pat">{item.caption}</p>
+              </div>
+            </div>
+          </motion.button>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-50 grid place-items-center bg-ink/80 p-6 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.25 }}
+              onClick={e => e.stopPropagation()}
+              className="relative max-w-xl overflow-hidden rounded-3xl border border-muga/70 bg-pat p-3 shadow-2xl"
+            >
+              <img src={selected.src} alt={selected.alt} className="max-h-[75vh] w-full rounded-2xl object-contain" />
+              <div className="flex items-center justify-between px-3 pb-1 pt-3">
+                <p className="font-serif text-lg italic text-ink">{selected.caption}</p>
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  className="rounded-full border border-muga/70 px-4 py-1.5 text-xs uppercase tracking-wider text-ink transition-colors hover:bg-gamusa hover:text-pat"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   )
 }
@@ -283,10 +375,9 @@ function Footer() {
   return (
     <footer className="relative bg-tea pt-14 text-center text-pat">
       <Xorai className="mx-auto w-28" />
-      <p className="mt-4 font-script text-6xl">{w.groom} & {w.bride}</p>
+      <p className="mt-4 font-script text-6xl">{w.groom}<br></br> & <br></br>{w.bride}</p>
       <p className="mt-3 font-serif text-xl">{w.dateLabel}</p>
       <p className="text-sm text-pat/80">{w.city}</p>
-      <a href="#rsvp" className={`${btn} mt-8 bg-pat text-gamusa hover:bg-muga hover:text-ink`}>RSVP</a>
       <p className="mt-8 font-asm text-lg text-muga">শুভ বিবাহ</p>
       <div className="gamusa mt-10" aria-hidden />
       <div className="fringe" aria-hidden />
@@ -322,7 +413,7 @@ export default function App() {
           <div className="gamusa-v fixed inset-y-0 left-0 z-30" aria-hidden /><div className="gamusa-v fixed inset-y-0 right-0 z-30" aria-hidden />
           <Nav playing={playing} toggle={toggle} />
           <main className="relative z-10">
-            <Hero /><Gamusa white /><Story /><Venues /><Schedule /><Rsvp /><Footer />
+            <Hero /><Gamusa white /><Story /><Venues /><Schedule /><Gallery /><Footer />
           </main>
         </motion.div>
       )}
