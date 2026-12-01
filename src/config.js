@@ -17,9 +17,9 @@ export const wedding = {
   ],
   // start/end are local times. Used for the schedule and "Add to calendar".
   events: [
-    { name: 'Juroon', note: 'The engagement, with gifts and blessings exchanged', start: '2027-01-21T10:00:00', end: '2027-01-21T18:00:00', place: 'Bride’s Residence, Zoo Road, Guwahati' },
-    { name: 'Haldi & Gaa Dhuwa', note: 'Oil anointing and the turmeric bath', start: '2027-01-21T19:30:00', end: '2027-01-21T23:30:00', place: 'Bride’s Residence, Zoo Road, Guwahati' },
-    { name: 'Nikah', note: 'The wedding ceremony, followed by dinner', start: '2027-01-22T18:00:00', end: '2027-01-22T23:00:00', place: 'Sharaighat Lawns, Guwahati' },
-    { name: 'Walima (Reception)', note: 'The reception and the bride’s first meal with her new family', start: '2027-01-23T13:00:00', end: '2027-01-23T20:30:00', place: 'Groom’s Residence, Guwahati' },
+    { name: 'Juroon', note: 'The engagement, with gifts and blessings exchanged', start: '2027-01-21T10:00:00', end: '2027-01-21T18:00:00', place: 'Groom’s Residence , Vill/- Bonpura, kaplabari chowk , Nalbari(Assam)' },
+    { name: 'Haldi & Gaa Dhuwa', note: 'Oil anointing and the turmeric bath', start: '2027-01-21T19:30:00', end: '2027-01-21T23:30:00', place: 'Groom’s Residence , Vill/- Bonpura, kaplabari chowk , Nalbari(Assam)' },
+    { name: 'Nikah', note: 'The wedding ceremony, followed by dinner', start: '2027-01-22T18:00:00', end: '2027-01-22T23:00:00', place: 'Groom’s Residence , Vill/- Bonpura, kaplabari chowk , Nalbari(Assam)' },
+    { name: 'Walima (Reception)', note: 'The reception and the bride’s first meal with her new family', start: '2027-01-23T13:00:00', end: '2027-01-23T20:30:00', place: 'Groom’s Residence , Vill/- Bonpura, kaplabari chowk , Nalbari(Assam)' },
   ],
 }
