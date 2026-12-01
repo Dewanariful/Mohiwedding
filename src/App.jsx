@@ -177,12 +177,28 @@ function Story() {
       <img src="/photos/zapi.png" alt="Japi" className="w-14 -rotate-6 mx-auto" />
       {w.photos.hero && <motion.div {...fade} className="mx-auto mt-8 w-[min(74vw,280px)] rounded-t-full border border-muga p-2"><Photo src={w.photos.hero} alt="The couple" className="aspect-[3/4] w-full rounded-t-full" /></motion.div>}
       <div className="mt-10 grid grid-cols-3 items-start gap-3">
-        {w.photos.story.map((p, i) => (
-          <motion.div key={i} {...fade} transition={{ ...fade.transition, delay: i * 0.15 }} className={i === 1 ? 'mt-8' : ''}>
-            <Photo src={p} alt="Our moments" className="aspect-[3/4] w-full rounded-2xl border border-muga/50" />
-          </motion.div>
-        ))}
-      </div>
+  {[
+    "/photos/Ruhul.jpeg",
+    "/photos/Ruhulashrifa.jpeg",
+    "/photos/Ashrifa.jpeg",
+  ].map((photo, i) => (
+    <motion.div
+      key={i}
+      {...fade}
+      transition={{
+        ...fade.transition,
+        delay: i * 0.15,
+      }}
+      className={i === 1 ? "mt-8" : ""}
+    >
+      <Photo
+        src={photo}
+        alt={`Our moment ${i + 1}`}
+        className="aspect-[3/4] w-full rounded-2xl border border-muga/50"
+      />
+    </motion.div>
+  ))}
+</div>
     </section>
   )
 }
