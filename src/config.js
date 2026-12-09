@@ -4,7 +4,7 @@ export const wedding = {
   bride: 'Salima Khatun',
   date: '2027-01-15T18:00:00', // main wedding time (local) – used by countdown
   dateLabel: '15 January 2027',
-  city: 'Guwahati, Assam',
+  city: 'Goalpara, Assam',
   // Soft music is generated in the browser. To use your own song, put it in /public and set e.g. '/music.mp3'
   musicUrl: '/music.mp3',
   // Photos: put images in /public/photos and list paths, e.g. '/photos/hero.jpg'. Empty = Assamese motif placeholder.
