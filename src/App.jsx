@@ -188,7 +188,7 @@ function Story() {
       <motion.p {...fade} className="mt-5 font-serif text-lg leading-relaxed text-ink/70">{w.story}</motion.p>
       <img src="/photos/zapi.png" alt="Japi" className="w-14 -rotate-6 mx-auto" />
       {w.photos.hero && <motion.div {...fade} className="mx-auto mt-8 w-[min(74vw,280px)] rounded-t-full border border-muga p-2"><Photo src={w.photos.hero} alt="The couple" className="aspect-3/4 w-full rounded-t-full" /></motion.div>}
-      <div className="mt-10 grid grid-cols-3 items-start gap-3">
+      {/* <div className="mt-10 grid grid-cols-3 items-start gap-3">
   {[
     "/photos/Ruhul.jpeg",
     "/photos/Ruhulashrifa.jpeg",
@@ -210,7 +210,7 @@ function Story() {
       />
     </motion.div>
   ))}
-</div>
+</div> */}
     </section>
   )
 }
@@ -228,8 +228,8 @@ function Venues() {
     >
       <Photo
         src={[
-          "/photos/wedb.png",
-          "/photos/wedc.png",
+          "/photos/MohibulWED.png",
+          "/photos/MohibulWEdding.jpeg",
         ][i]}
         alt={v.name}
         className="aspect-4/3 w-full"
@@ -249,7 +249,7 @@ function Venues() {
         <p className="mt-3 font-serif text-ink/70">{v.note}</p>
 
         <a
-            href="https://www.google.com/maps?q=26.2779875,91.3004844"
+            href="#"
             target="_blank"
             rel="noreferrer"
             className={`${btn} mt-5 border border-ink hover:bg-ink hover:text-pat`}
@@ -288,85 +288,6 @@ function Schedule() {
         </motion.div>
       </div>
       <Gamusa white />
-    </section>
-  )
-}
-
-function Gallery() {
-  const [selected, setSelected] = useState(null)
-
-  useEffect(() => {
-    if (!selected) return
-    const onKey = e => { if (e.key === 'Escape') setSelected(null) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [selected])
-
-  return (
-    <section className="relative mx-auto max-w-5xl px-8 py-20">
-      <Heading small="Captured moments">Our gallery</Heading>
-      <motion.p {...fade} className="mx-auto -mt-5 mb-12 max-w-md text-center font-serif text-lg italic text-ink/70">
-        Every shared smile is a blessing; here is to a lifetime of growing, dreaming, and walking hand in hand.
-      </motion.p>
-
-      <div className="columns-2 gap-4 sm:columns-3 lg:columns-5">
-        {galleryPhotos.map((item, i) => (
-          <motion.button
-            key={item.src}
-            type="button"
-            onClick={() => setSelected(item)}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.7, delay: (i % 5) * 0.08, ease: 'easeOut' }}
-            className="group relative mb-4 block w-full cursor-pointer overflow-hidden rounded-2xl border border-muga/60 bg-white/75 p-1.5 shadow-sm transition-shadow hover:shadow-xl"
-          >
-            <div className="relative overflow-hidden rounded-xl">
-              <Photo
-                src={item.src}
-                alt={item.alt}
-                className={`w-full transition-transform duration-700 group-hover:scale-105 ${item.tall ? 'aspect-3/4' : 'aspect-square'}`}
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-linear-to-t from-ink/80 via-ink/35 to-transparent p-3 text-left opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                <p className="font-serif text-sm italic text-pat">{item.caption}</p>
-              </div>
-            </div>
-          </motion.button>
-        ))}
-      </div>
-
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-50 grid place-items-center bg-ink/80 p-6 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.25 }}
-              onClick={e => e.stopPropagation()}
-              className="relative max-w-xl overflow-hidden rounded-3xl border border-muga/70 bg-pat p-3 shadow-2xl"
-            >
-              <img src={selected.src} alt={selected.alt} className="max-h-[75vh] w-full rounded-2xl object-contain" />
-              <div className="flex items-center justify-between px-3 pb-1 pt-3">
-                <p className="font-serif text-lg italic text-ink">{selected.caption}</p>
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  className="rounded-full border border-muga/70 px-4 py-1.5 text-xs uppercase tracking-wider text-ink transition-colors hover:bg-gamusa hover:text-pat"
-                >
-                  Close
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   )
 }
@@ -413,7 +334,7 @@ export default function App() {
           <div className="gamusa-v fixed inset-y-0 left-0 z-30" aria-hidden /><div className="gamusa-v fixed inset-y-0 right-0 z-30" aria-hidden />
           <Nav playing={playing} toggle={toggle} />
           <main className="relative z-10">
-            <Hero /><Gamusa white /><Story /><Venues /><Schedule /><Gallery /><Footer />
+            <Hero /><Gamusa white /><Story /><Venues /><Schedule /><Footer />
           </main>
         </motion.div>
       )}
