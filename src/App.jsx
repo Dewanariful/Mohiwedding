@@ -215,53 +215,65 @@ function Story() {
   )
 }
 
+
 function Venues() {
+  // Update your Google Maps links here
+  const mapLinks = [
+    "https://maps.app.goo.gl/63GDJw4eS78i33oS9",
+    "https://maps.app.goo.gl/aWXWY422a1cfdcNC6",
+  ];
+
   return (
     <section className="relative mx-auto max-w-3xl px-8 py-16">
       <Heading small="The wedding">Where we celebrate</Heading>
+
       <div className="grid gap-8 sm:grid-cols-2">
-  {w.venues.map((v, i) => (
-    <motion.article
-      key={v.title}
-      {...fade}
-      className="overflow-hidden rounded-3xl border border-muga/60 bg-white/70 text-center"
-    >
-      <Photo
-        src={[
-          "/photos/MohibulWED.png",
-          "/photos/MohibulWEdding.jpeg",
-        ][i]}
-        alt={v.name}
-        className="aspect-4/3 w-full"
-      />
-
-      <div className="p-6">
-        <p className="font-serif text-lg italic text-gamusa">
-          {v.title}
-        </p>
-
-        <h3 className="mt-1 font-serif text-2xl">{v.name}</h3>
-
-        <p className="text-sm text-ink/60">
-          {v.city} · {v.time}
-        </p>
-
-        <p className="mt-3 font-serif text-ink/70">{v.note}</p>
-
-        <a
-            href="#"
-            target="_blank"
-            rel="noreferrer"
-            className={`${btn} mt-5 border border-ink hover:bg-ink hover:text-pat`}
+        {w.venues.map((v, i) => (
+          <motion.article
+            key={v.title}
+            {...fade}
+            className="overflow-hidden rounded-3xl border border-muga/60 bg-white/70 text-center"
           >
-            Open in Google Maps
-          </a>
+            <Photo
+              src={[
+                "/photos/MohibulWED.png",
+                "/photos/MohibulWEdding.jpeg",
+              ][i]}
+              alt={v.name}
+              className="aspect-4/3 w-full"
+            />
+
+            <div className="p-6">
+              <p className="font-serif text-lg italic text-gamusa">
+                {v.title}
+              </p>
+
+              <h3 className="mt-1 font-serif text-2xl">
+                {v.name}
+              </h3>
+
+              <p className="text-sm text-ink/60">
+                {v.city} · {v.time}
+              </p>
+
+              <p className="mt-3 font-serif text-ink/70">
+                {v.note}
+              </p>
+
+              <a
+                href={mapLinks[i]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${btn} mt-5 border border-ink hover:bg-ink hover:text-pat`}
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </motion.article>
+        ))}
       </div>
-    </motion.article>
-  ))}
-</div>
     </section>
-  )
+  );
 }
 
 function Schedule() {
